@@ -367,6 +367,12 @@
     scrollbar-width: thin; scrollbar-color: var(--linea) transparent;
   }
   .resenas > * { flex: 0 0 min(380px, 84%); scroll-snap-align: start; }
+  .resenas.arrastrando { scroll-snap-type: none; cursor: grabbing; }
+  .resenas.arrastrando * { pointer-events: none; }
+  @media (hover: hover) and (pointer: fine) {
+    .resenas { cursor: grab; user-select: none; -webkit-user-select: none; }
+    .resenas a { cursor: pointer; }
+  }
   .resena--invitacion {
     background: var(--grafito-hondo); color: #E6E8EA; border-top-color: var(--celeste);
     justify-content: center;
@@ -933,10 +939,66 @@
   document.addEventListener("keydown", e => { if (e.key === "Escape") cerrarMenu(); });
   document.addEventListener("click", e => { if (!e.target.closest(".cabecera")) cerrarMenu(); });
 
+  // Reseñas: flechas, arrastre con el mouse y avance automático
   const lista = document.getElementById("resenas-lista");
   const paso = () => (lista.firstElementChild ? lista.firstElementChild.getBoundingClientRect().width + 20 : 300);
-  document.getElementById("resena-ant").addEventListener("click", () => lista.scrollBy({ left: -paso(), behavior: "smooth" }));
-  document.getElementById("resena-sig").addEventListener("click", () => lista.scrollBy({ left: paso(), behavior: "smooth" }));
+  const alFinal = () => lista.scrollLeft >= lista.scrollWidth - lista.clientWidth - 4;
+  const avanzar = dir => {
+    if (dir > 0 && alFinal()) lista.scrollTo({ left: 0, behavior: "smooth" });
+    else if (dir < 0 && lista.scrollLeft <= 4) lista.scrollTo({ left: lista.scrollWidth, behavior: "smooth" });
+    else lista.scrollBy({ left: dir * paso(), behavior: "smooth" });
+  };
+
+  const INTERVALO = 6000;
+  const sinMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let reloj = null, enPantalla = false, encima = false, enfocado = false, tocadoHasta = 0;
+  const detener = () => { clearInterval(reloj); reloj = null; };
+  const arrancar = () => {
+    detener();
+    if (sinMovimiento.matches || !enPantalla || encima || enfocado || document.hidden) return;
+    reloj = setInterval(() => { if (Date.now() > tocadoHasta) avanzar(1); }, INTERVALO);
+  };
+
+  document.getElementById("resena-ant").addEventListener("click", () => { avanzar(-1); arrancar(); });
+  document.getElementById("resena-sig").addEventListener("click", () => { avanzar(1); arrancar(); });
+
+  lista.addEventListener("mouseenter", () => { encima = true; detener(); });
+  lista.addEventListener("mouseleave", () => { encima = false; arrancar(); });
+  lista.addEventListener("focusin", () => { enfocado = true; detener(); });
+  lista.addEventListener("focusout", () => { enfocado = false; arrancar(); });
+  lista.addEventListener("touchstart", () => { tocadoHasta = Date.now() + 10000; }, { passive: true });
+  document.addEventListener("visibilitychange", arrancar);
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(e => { enPantalla = e[0].isIntersecting; arrancar(); }, { threshold: 0.3 }).observe(lista);
+  } else { enPantalla = true; arrancar(); }
+
+  let arrastre = null, movido = false;
+  lista.addEventListener("pointerdown", e => {
+    if (e.pointerType !== "mouse" || e.button !== 0) return;
+    arrastre = { x: e.clientX, inicio: lista.scrollLeft };
+    movido = false;
+  });
+  window.addEventListener("pointermove", e => {
+    if (!arrastre) return;
+    const dx = e.clientX - arrastre.x;
+    if (!movido && Math.abs(dx) > 5) { movido = true; lista.classList.add("arrastrando"); }
+    if (movido) lista.scrollLeft = arrastre.inicio - dx;
+  });
+  const soltar = () => {
+    if (!arrastre) return;
+    arrastre = null;
+    if (!movido) return;
+    const p = paso();
+    const max = lista.scrollWidth - lista.clientWidth;
+    const destino = max - lista.scrollLeft < p / 2 ? max : Math.round(lista.scrollLeft / p) * p;
+    lista.classList.remove("arrastrando");
+    lista.scrollTo({ left: destino, behavior: "smooth" });
+    setTimeout(() => { movido = false; }, 0);
+  };
+  window.addEventListener("pointerup", soltar);
+  window.addEventListener("pointercancel", soltar);
+  lista.addEventListener("click", e => { if (movido) { e.preventDefault(); e.stopPropagation(); } }, true);
+  lista.addEventListener("dragstart", e => e.preventDefault());
 
   document.getElementById("cerrar").addEventListener("click", () => visor.close());
   visor.addEventListener("click", e => { if (e.target === visor) visor.close(); });
