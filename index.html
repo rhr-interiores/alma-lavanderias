@@ -1,0 +1,823 @@
+<!doctype html>
+<html lang="es-UY">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lavandería con entrega en 24 horas | Alma Lavanderías</title>
+<meta name="description" content="Alma Lavanderías, lavandería familiar en Luis Franzini 816, Montevideo. Lavado, secado y planchado en 24 horas, con retiro y envío a domicilio. Jabón Nevex y suavizante Comfort.">
+<meta name="keywords" content="lavandería, lavadero, lavandería cerca de mí, lavandería Montevideo, lavado de acolchados">
+<link rel="canonical" href="https://www.almalavanderias.com.uy/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Alma Lavanderías">
+<meta property="og:title" content="Lavandería con entrega en 24 horas | Alma Lavanderías">
+<meta property="og:description" content="Lavandería familiar en Luis Franzini 816, Montevideo. Tu ropa lavada, seca y perfumada en 24 horas.">
+<meta property="og:url" content="https://www.almalavanderias.com.uy/">
+<meta property="og:image" content="https://www.almalavanderias.com.uy/img/compartir.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2BBBE0">
+<link rel="icon" href="img/icono.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "DryCleaningOrLaundry",
+  "name": "Alma Lavanderías",
+  "url": "https://www.almalavanderias.com.uy/",
+  "image": "https://www.almalavanderias.com.uy/img/compartir.jpg",
+  "telephone": "+598 96 897 087",
+  "email": "info@almalavanderias.com.uy",
+  "priceRange": "$",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Luis Franzini 816 esq. 21 de Setiembre",
+    "addressLocality": "Montevideo",
+    "addressCountry": "UY"
+  },
+  "openingHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "07:00", "closes": "19:30" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "07:00", "closes": "19:00" }
+  ],
+  "sameAs": [
+    "https://www.instagram.com/alma_lavanderias",
+    "https://www.facebook.com/profile.php?id=61560586710197"
+  ]
+}
+</script>
+
+<style>
+  :root {
+    --celeste: #2BBBE0;        /* celeste del logo */
+    --celeste-texto: #0A6F94;  /* celeste oscuro para textos y bordes legibles */
+    --grafito: #3F3F3F;        /* gris del logo */
+    --grafito-hondo: #2B2D2F;
+    --algodon: #FCFEFF;
+    --espuma: #E9F7FC;
+    --tinta: #262728;
+    --gris: #5C6166;
+    --linea: #D2E5ED;
+    --wa: #2BBBE0;            /* botones de WhatsApp en el celeste del logo */
+    --wa-texto: #FFFFFF;
+
+    --display: "Saira", "Segoe UI", system-ui, sans-serif;
+    --texto: "Figtree", "Segoe UI", system-ui, sans-serif;
+
+    --ancho: 1160px;
+    --gutter: clamp(16px, 4vw, 40px);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  body {
+    margin: 0;
+    background: var(--algodon);
+    color: var(--tinta);
+    font-family: var(--texto);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { max-width: 100%; height: auto; display: block; }
+  a { color: var(--celeste-texto); }
+  a:focus-visible, button:focus-visible, summary:focus-visible {
+    outline: 3px solid var(--celeste-texto);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--display);
+    color: var(--grafito);
+    line-height: 1.08;
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+  h2 { font-size: clamp(30px, 4.2vw, 46px); font-weight: 700; }
+  h3 { font-size: 21px; font-weight: 700; letter-spacing: 0; }
+  p { margin: 0; }
+
+  .contenedor { max-width: var(--ancho); margin: 0 auto; padding: 0 var(--gutter); }
+  .seccion { padding: clamp(64px, 9vw, 112px) 0; }
+  .seccion--espuma { background: var(--espuma); }
+  .intro { max-width: 620px; margin-top: 14px; color: var(--gris); font-size: 18px; }
+
+  /* Botones */
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    font: 600 16px/1 var(--texto);
+    text-decoration: none;
+    padding: 15px 22px;
+    border-radius: 999px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: background-color .15s, color .15s;
+  }
+  .btn svg { width: 20px; height: 20px; flex: none; }
+  .btn--wa { background: var(--wa); color: var(--wa-texto); font-weight: 700; }
+  .btn--wa:hover { background: #1FA8CC; }
+  .btn--borde { border-color: var(--celeste-texto); color: var(--celeste-texto); background: transparent; }
+  .btn--borde:hover { background: var(--celeste-texto); color: #fff; }
+
+  /* Encabezado */
+  .cabecera {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(251, 252, 254, .94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--linea);
+  }
+  .cabecera .contenedor { display: flex; align-items: center; gap: 28px; height: 72px; }
+  .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; margin-right: auto; }
+  .logo img { height: 40px; width: auto; }
+  .menu { display: flex; gap: 26px; }
+  .menu a { color: var(--tinta); text-decoration: none; font-weight: 500; font-size: 16px; }
+  .menu a:hover { color: var(--celeste-texto); }
+  .cabecera .btn { padding: 11px 18px; font-size: 15px; }
+  @media (max-width: 860px) {
+    .menu { display: none; }
+    .cabecera .btn { display: none; }
+  }
+
+  /* Portada */
+  .portada { padding: clamp(40px, 6vw, 80px) 0 clamp(64px, 8vw, 104px); }
+  .portada .contenedor {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: clamp(32px, 5vw, 72px);
+    align-items: center;
+  }
+  .portada h1 {
+    font-size: clamp(40px, 6.2vw, 74px);
+    font-weight: 800;
+  }
+  .portada .bajada { margin-top: 22px; font-size: 19px; color: var(--gris); max-width: 520px; }
+  .acciones { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .horario-corto { margin-top: 26px; font-size: 15px; color: var(--gris); display: flex; gap: 10px; align-items: center; }
+  .horario-corto svg { width: 18px; height: 18px; color: var(--celeste-texto); flex: none; }
+
+  .foto-portada { position: relative; }
+  .foto-portada > img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: 50% 35%;
+    border-radius: 28px;
+    background: var(--espuma);
+  }
+
+  /* El comprobante: lo memorable de la página */
+  .ticket {
+    position: absolute;
+    left: -34px; bottom: 34px;
+    width: 250px;
+    border-radius: 14px;
+    filter: drop-shadow(0 16px 22px rgba(20, 60, 80, .28));
+    transform: rotate(-4deg);
+    color: var(--tinta);
+  }
+  .ticket__cuerpo {
+    background: #fff;
+    padding: 20px 22px 16px;
+    border-top: 8px solid var(--celeste);
+    border-radius: 14px 14px 0 0;
+    -webkit-mask: radial-gradient(circle at 0 100%, transparent 10px, #000 10.5px) left / 51% 100% no-repeat,
+                  radial-gradient(circle at 100% 100%, transparent 10px, #000 10.5px) right / 51% 100% no-repeat;
+            mask: radial-gradient(circle at 0 100%, transparent 10px, #000 10.5px) left / 51% 100% no-repeat,
+                  radial-gradient(circle at 100% 100%, transparent 10px, #000 10.5px) right / 51% 100% no-repeat;
+  }
+  .ticket__marca { font: 700 15px/1 var(--display); color: var(--celeste-texto); letter-spacing: .02em; }
+  .ticket__item { margin-top: 12px; font-weight: 600; font-size: 17px; line-height: 1.3; }
+  .ticket__item small { display: block; font-weight: 400; font-size: 14px; color: var(--gris); }
+  .ticket__precio { font: 800 54px/1 var(--display); color: var(--grafito); margin-top: 10px; letter-spacing: -0.03em; }
+  .ticket__pie {
+    background: #fff;
+    padding: 14px 22px 18px;
+    border-top: 2px dashed var(--linea);
+    border-radius: 0 0 14px 14px;
+    font-size: 14px; color: var(--gris); line-height: 1.4;
+    -webkit-mask: radial-gradient(circle at 0 0, transparent 10px, #000 10.5px) left / 51% 100% no-repeat,
+                  radial-gradient(circle at 100% 0, transparent 10px, #000 10.5px) right / 51% 100% no-repeat;
+            mask: radial-gradient(circle at 0 0, transparent 10px, #000 10.5px) left / 51% 100% no-repeat,
+                  radial-gradient(circle at 100% 0, transparent 10px, #000 10.5px) right / 51% 100% no-repeat;
+  }
+
+  @media (max-width: 860px) {
+    .portada .contenedor { grid-template-columns: 1fr; }
+    .foto-portada { margin: 0 6px 0 14px; }
+    .foto-portada > img { aspect-ratio: 4 / 4.4; object-position: 50% 55%; }
+    .ticket { left: -14px; bottom: -40px; width: 220px; }
+    .ticket__precio { font-size: 46px; }
+    .portada { padding-bottom: 96px; }
+  }
+
+  /* Cómo funciona: es una secuencia real, por eso lleva números */
+  .pasos {
+    list-style: none; margin: 48px 0 0; padding: 0;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 4vw, 48px);
+    counter-reset: paso;
+  }
+  .pasos li { counter-increment: paso; border-top: 3px solid var(--celeste-texto); padding-top: 22px; }
+  .pasos li::before {
+    content: counter(paso);
+    display: block;
+    font: 800 44px/1 var(--display);
+    color: var(--celeste);
+    margin-bottom: 14px;
+  }
+  .pasos p { margin-top: 10px; color: var(--gris); }
+  .nota-comprobante {
+    margin-top: 44px; padding: 18px 22px;
+    background: #fff; border-left: 4px solid var(--celeste-texto); border-radius: 0 10px 10px 0;
+    max-width: 680px;
+  }
+  @media (max-width: 760px) { .pasos { grid-template-columns: 1fr; } }
+
+  /* Precios */
+  .precios-grilla {
+    margin-top: 48px;
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 20px;
+  }
+  .bloque {
+    background: #fff;
+    border: 1px solid var(--linea);
+    border-radius: 18px;
+    padding: 26px 28px 22px;
+  }
+  .bloque h3 { margin-bottom: 14px; }
+  .bloque--a { grid-column: span 5; }
+  .bloque--b { grid-column: span 7; }
+  .bloque--c { grid-column: span 5; }
+  .bloque--d { grid-column: span 7; }
+  @media (max-width: 900px) {
+    .bloque--a, .bloque--b, .bloque--c, .bloque--d { grid-column: span 12; }
+  }
+
+  .lista { list-style: none; margin: 0; padding: 0; }
+  .lista li {
+    display: grid;
+    grid-template-columns: minmax(0, max-content) minmax(16px, 1fr) max-content;
+    align-items: baseline; column-gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--espuma);
+  }
+  .lista li:last-child { border-bottom: 0; }
+  .lista .nota { grid-column: 1 / -1; color: var(--gris); font-size: 14px; line-height: 1.45; margin-top: 2px; }
+  .lista .puntos { border-bottom: 2px dotted var(--linea); transform: translateY(-5px); }
+  .lista .valor { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--grafito); }
+  .lista .valor--consultar { font-weight: 500; color: var(--gris); }
+
+  .lista--columnas { columns: 2; column-gap: 48px; }
+  .lista--columnas li { break-inside: avoid; }
+  @media (max-width: 640px) { .lista--columnas { columns: 1; } }
+
+  .tabla-acolchados { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .tabla-acolchados th, .tabla-acolchados td { padding: 10px 8px; text-align: right; border-bottom: 1px solid var(--espuma); }
+  .tabla-acolchados th:first-child, .tabla-acolchados td:first-child { text-align: left; padding-left: 0; }
+  .tabla-acolchados thead th { font-weight: 600; color: var(--gris); font-size: 15px; border-bottom: 2px solid var(--linea); }
+  .tabla-acolchados td { font-weight: 700; color: var(--grafito); }
+  .tabla-acolchados td:first-child { font-weight: 500; color: var(--tinta); }
+  .tabla-acolchados tr:last-child td { border-bottom: 0; }
+
+  .aclaracion { margin-top: 24px; color: var(--gris); font-size: 16px; }
+
+  /* Reseñas */
+  .resenas-cabeza { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px 40px; }
+  .nota-google { display: flex; align-items: baseline; gap: 12px; margin-top: 14px; color: var(--gris); font-size: 18px; }
+  .nota-google strong { font: 800 40px/1 var(--display); color: var(--grafito); }
+  .estrellas { color: var(--celeste); letter-spacing: 2px; font-size: 18px; }
+  .resenas-botones { display: flex; flex-wrap: wrap; gap: 12px; }
+  .resenas {
+    margin-top: 44px;
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;
+  }
+  .resena {
+    margin: 0;
+    background: #fff;
+    border-radius: 18px;
+    padding: 26px 28px 24px;
+    border-top: 4px solid var(--celeste);
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .resena blockquote { margin: 0; font-size: 17px; line-height: 1.6; }
+  .resena .traduccion {
+    margin: 0; padding-top: 12px; border-top: 1px dashed var(--linea);
+    color: var(--gris); font-size: 16px; line-height: 1.55;
+  }
+  .resena .traduccion span { display: block; font-size: 13px; font-weight: 600; color: var(--celeste-texto); margin-bottom: 2px; }
+  .resena figcaption { margin-top: auto; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 15px; }
+  .resena figcaption b { font-weight: 700; color: var(--grafito); }
+  .resena figcaption span { color: var(--gris); }
+  @media (max-width: 760px) { .resenas { grid-template-columns: 1fr; } }
+
+  /* Empresas */
+  .empresas { background: var(--grafito-hondo); color: #E6E8EA; }
+  .empresas h2, .empresas h3 { color: #fff; }
+  .empresas .contenedor { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 80px); align-items: start; }
+  .empresas .intro { color: #BFC4C9; }
+  .servicios-empresa { list-style: none; margin: 36px 0 0; padding: 0; display: grid; gap: 22px; }
+  .servicios-empresa li { padding-left: 22px; border-left: 3px solid var(--celeste); }
+  .servicios-empresa p { margin-top: 4px; color: #BFC4C9; }
+  .empresas .btn { margin-top: 36px; }
+  .clientes { display: grid; gap: 16px; }
+  .clientes img { border-radius: 20px; aspect-ratio: 4 / 3; object-fit: cover; width: 100%; background: #3A3D40; }
+  .cliente { background: rgba(255,255,255,.06); border-radius: 16px; padding: 20px 22px; }
+  .cliente p { margin-top: 6px; color: #BFC4C9; font-size: 16px; }
+  @media (max-width: 860px) { .empresas .contenedor { grid-template-columns: 1fr; } }
+
+  /* Galería */
+  .galeria {
+    margin-top: 44px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+  .galeria button {
+    padding: 0; border: 0; background: var(--espuma); cursor: zoom-in;
+    border-radius: 14px; overflow: hidden; aspect-ratio: 1;
+  }
+  .galeria button:nth-child(1), .galeria button:nth-child(8) { grid-column: span 2; grid-row: span 2; }
+  .galeria img { width: 100%; height: 100%; object-fit: cover; }
+  .galeria .oculta { display: none; }
+  .galeria.abierta .oculta { display: block; }
+  .ver-mas { margin-top: 24px; }
+  @media (max-width: 760px) {
+    .galeria { grid-template-columns: repeat(2, 1fr); }
+    .galeria button:nth-child(8) { grid-column: auto; grid-row: auto; }
+  }
+
+  dialog.visor {
+    border: 0; padding: 0; background: transparent; max-width: min(92vw, 1100px); max-height: 92vh;
+  }
+  dialog.visor::backdrop { background: rgba(25, 27, 29, .9); }
+  dialog.visor img { max-height: 86vh; width: auto; margin: 0 auto; border-radius: 12px; }
+  dialog.visor button {
+    position: fixed; top: 16px; right: 16px;
+    font: 600 16px/1 var(--texto); background: #fff; color: var(--tinta);
+    border: 0; border-radius: 999px; padding: 12px 18px; cursor: pointer;
+  }
+
+  /* Preguntas */
+  .preguntas-lista { margin-top: 40px; max-width: 820px; border-top: 1px solid var(--linea); }
+  .preguntas-lista details { border-bottom: 1px solid var(--linea); }
+  .preguntas-lista summary {
+    list-style: none; cursor: pointer;
+    display: flex; justify-content: space-between; gap: 20px; align-items: center;
+    padding: 20px 0;
+    font: 700 19px/1.3 var(--display); color: var(--grafito);
+  }
+  .preguntas-lista summary::-webkit-details-marker { display: none; }
+  .preguntas-lista summary::after {
+    content: ""; flex: none; width: 12px; height: 12px;
+    border-right: 2.5px solid var(--celeste-texto); border-bottom: 2.5px solid var(--celeste-texto);
+    transform: rotate(45deg) translate(-3px, -3px);
+    transition: transform .2s;
+  }
+  .preguntas-lista details[open] summary::after { transform: rotate(-135deg) translate(-3px, -3px); }
+  .preguntas-lista details p { padding: 0 0 22px; color: var(--gris); max-width: 680px; }
+  @media (prefers-reduced-motion: reduce) { .preguntas-lista summary::after { transition: none; } }
+
+  /* Contacto */
+  .contacto .contenedor { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(32px, 5vw, 64px); align-items: stretch; }
+  .datos { display: grid; gap: 26px; margin-top: 36px; }
+  .dato h3 { font-size: 17px; color: var(--gris); font-family: var(--texto); font-weight: 600; margin-bottom: 4px; }
+  .dato p, .dato a { font-size: 19px; font-weight: 500; }
+  .dato a { text-decoration: none; }
+  .dato a:hover { text-decoration: underline; }
+  .redes { display: flex; gap: 18px; flex-wrap: wrap; }
+  .mapa { border-radius: 22px; overflow: hidden; min-height: 380px; background: var(--espuma); }
+  .mapa iframe { width: 100%; height: 100%; min-height: 380px; border: 0; display: block; }
+  @media (max-width: 860px) { .contacto .contenedor { grid-template-columns: 1fr; } }
+
+  /* Pie */
+  .pie { background: var(--grafito-hondo); color: #BFC4C9; padding: 36px 0; font-size: 15px; }
+  .pie .contenedor { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+  .pie a { color: #fff; }
+  .pie .contenedor { align-items: center; }
+  .pie__marca { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+  .pie__marca img { height: 26px; width: auto; }
+
+  /* WhatsApp flotante en celular */
+  .wa-flotante {
+    position: fixed; right: 16px; bottom: 16px; z-index: 30;
+    width: 58px; height: 58px; border-radius: 50%;
+    background: var(--wa); color: var(--wa-texto);
+    display: none; align-items: center; justify-content: center;
+    box-shadow: 0 10px 24px -6px rgba(0,0,0,.35);
+  }
+  .wa-flotante svg { width: 30px; height: 30px; }
+  @media (max-width: 860px) { .wa-flotante { display: flex; } }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.4-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.91-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.28-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9a11.82 11.82 0 0 0-3.48-8.41z"/></symbol>
+  <symbol id="i-reloj" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
+</svg>
+
+<header class="cabecera">
+  <div class="contenedor">
+    <a class="logo" href="#inicio" aria-label="Alma Lavanderías, inicio">
+      <img src="img/logo.png" alt="Alma Lavanderías" width="900" height="291">
+    </a>
+    <nav class="menu" aria-label="Secciones">
+      <a href="#precios">Precios</a>
+      <a href="#resenas">Reseñas</a>
+      <a href="#empresas">Empresas</a>
+      <a href="#preguntas">Preguntas</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <a class="btn btn--wa" href="https://wa.me/59896897087?text=Hola%2C%20quiero%20consultar%20por%20un%20lavado." target="_blank" rel="noopener">
+      <svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp
+    </a>
+  </div>
+</header>
+
+<main id="inicio">
+
+  <section class="portada">
+    <div class="contenedor">
+      <div>
+        <h1>Tu ropa lavada, seca y perfumada en 24 horas.</h1>
+        <p class="bajada">Somos una lavandería familiar en Luis Franzini 816, Montevideo. Traé tu ropa al local o coordinamos el retiro a domicilio.</p>
+        <div class="acciones">
+          <a class="btn btn--wa" href="https://wa.me/59896897087?text=Hola%2C%20quiero%20consultar%20por%20un%20lavado." target="_blank" rel="noopener">
+            <svg aria-hidden="true"><use href="#i-wa"/></svg>Escribinos por WhatsApp
+          </a>
+          <a class="btn btn--borde" href="#precios">Ver precios</a>
+        </div>
+        <p class="horario-corto">
+          <svg aria-hidden="true"><use href="#i-reloj"/></svg>
+          Lunes a viernes de 7 a 19:30 y sábados de 7 a 19.
+        </p>
+      </div>
+
+      <div class="foto-portada">
+        <img src="img/fotos/foto-43.jpg" alt="Fachada de Alma Lavanderías en Luis Franzini 816" width="1067" height="1600" fetchpriority="high">
+        <div class="ticket" aria-label="Precio del canasto de ropa: 270 pesos">
+          <div class="ticket__cuerpo">
+            <p class="ticket__marca">Alma Lavanderías</p>
+            <p class="ticket__item">Canasto de ropa<small>Lavado + secado</small></p>
+            <p class="ticket__precio">$270</p>
+          </div>
+          <p class="ticket__pie">Unas 10 a 12 prendas. Pronto en 24 horas.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion seccion--espuma" id="como-funciona">
+    <div class="contenedor">
+      <h2>Cómo funciona</h2>
+      <ol class="pasos">
+        <li>
+          <h3>Traé tu ropa o pedí el retiro</h3>
+          <p>Pasá por el local o escribinos por WhatsApp y coordinamos el retiro a domicilio, con un costo adicional.</p>
+        </li>
+        <li>
+          <h3>La lavamos con cuidado</h3>
+          <p>Usamos jabón Nevex, con bicarbonato para la ropa blanca, y suavizante Comfort. Si alguna prenda destiñe o necesita algo especial, avisanos al dejarla.</p>
+        </li>
+        <li>
+          <h3>Pronta en 24 horas</h3>
+          <p>La retirás en el local o te la llevamos. Si tenés apuro, coordinamos un envío express.</p>
+        </li>
+      </ol>
+      <p class="nota-comprobante">Cuando dejás tu ropa te damos un comprobante, así tenés constancia de lo que nos entregaste.</p>
+    </div>
+  </section>
+
+  <section class="seccion" id="precios">
+    <div class="contenedor">
+      <h2>Precios</h2>
+      <p class="intro">Todos los servicios están prontos en 24 horas. Si necesitás algo que no está en la lista, consultanos.</p>
+
+      <div class="precios-grilla">
+
+        <div class="bloque bloque--a">
+          <h3>Lavado, secado y envío</h3>
+          <ul class="lista">
+            <li><span class="nombre">Canasto de ropa</span><span class="puntos"></span><span class="valor">$270</span><small class="nota">Lavado + secado, 10 a 12 prendas</small></li>
+            <li><span class="nombre">Solo lavado</span><span class="puntos"></span><span class="valor">$200</span></li>
+            <li><span class="nombre">Solo secado</span><span class="puntos"></span><span class="valor">$200</span></li>
+            <li><span class="nombre">Retiro + envío express</span><span class="puntos"></span><span class="valor">desde $250</span><small class="nota">Por PedidosYa. No llega a todas las zonas de Montevideo, consultanos por tu barrio.</small></li>
+          </ul>
+        </div>
+
+        <div class="bloque bloque--b">
+          <h3>Acolchados</h3>
+          <table class="tabla-acolchados">
+            <thead>
+              <tr><th scope="col">Tamaño</th><th scope="col">De guata</th><th scope="col">De plumas</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1 plaza</td><td>$450</td><td>$650</td></tr>
+              <tr><td>2 plazas</td><td>$550</td><td>$830</td></tr>
+              <tr><td>Queen</td><td>$500</td><td>$700</td></tr>
+              <tr><td>King</td><td>$600</td><td>$900</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="bloque bloque--c">
+          <h3>Ropa de cama y otros</h3>
+          <ul class="lista">
+            <li><span class="nombre">Cubrecama 1 plaza</span><span class="puntos"></span><span class="valor">$350</span></li>
+            <li><span class="nombre">Cubrecama 2 plazas</span><span class="puntos"></span><span class="valor">$400</span></li>
+            <li><span class="nombre">Frazada 1 plaza</span><span class="puntos"></span><span class="valor">$300</span></li>
+            <li><span class="nombre">Frazada 2 plazas</span><span class="puntos"></span><span class="valor">$350</span></li>
+            <li><span class="nombre">Frazada king</span><span class="puntos"></span><span class="valor">$500</span></li>
+            <li><span class="nombre">Almohada</span><span class="puntos"></span><span class="valor">$270</span></li>
+            <li><span class="nombre">Cortinas (el par)</span><span class="puntos"></span><span class="valor">$350</span></li>
+            <li><span class="nombre">Zapatos</span><span class="puntos"></span><span class="valor">$270</span></li>
+          </ul>
+        </div>
+
+        <div class="bloque bloque--d">
+          <h3>Planchado</h3>
+          <ul class="lista lista--columnas">
+            <li><span class="nombre">Camisa</span><span class="puntos"></span><span class="valor">$100</span></li>
+            <li><span class="nombre">Remera</span><span class="puntos"></span><span class="valor valor--consultar">Consultar</span></li>
+            <li><span class="nombre">Pantalón</span><span class="puntos"></span><span class="valor">$200</span></li>
+            <li><span class="nombre">Bermuda</span><span class="puntos"></span><span class="valor">$80</span></li>
+            <li><span class="nombre">Short</span><span class="puntos"></span><span class="valor">$60</span></li>
+            <li><span class="nombre">Túnica</span><span class="puntos"></span><span class="valor">$100</span></li>
+            <li><span class="nombre">Vestido corto</span><span class="puntos"></span><span class="valor">$120</span></li>
+            <li><span class="nombre">Vestido largo</span><span class="puntos"></span><span class="valor">$180</span></li>
+            <li><span class="nombre">Sábana 1 plaza</span><span class="puntos"></span><span class="valor">$150</span></li>
+            <li><span class="nombre">Sábana 2 plazas</span><span class="puntos"></span><span class="valor">$200</span></li>
+            <li><span class="nombre">Funda de almohada</span><span class="puntos"></span><span class="valor">$60</span></li>
+            <li><span class="nombre">Funda de acolchado</span><span class="puntos"></span><span class="valor">$60</span></li>
+            <li><span class="nombre">Mantel redondo</span><span class="puntos"></span><span class="valor">$120</span></li>
+            <li><span class="nombre">Mantel rectangular</span><span class="puntos"></span><span class="valor">$160</span></li>
+            <li><span class="nombre">Mantel grande</span><span class="puntos"></span><span class="valor">$300</span><small class="nota">Aprox. 2,50 x 2,50 m</small></li>
+          </ul>
+        </div>
+
+
+      </div>
+
+      <p class="aclaracion">Pagás con débito, crédito, Mercado Pago, transferencia o efectivo.</p>
+    </div>
+  </section>
+
+  <section class="seccion seccion--espuma" id="resenas">
+    <div class="contenedor">
+      <div class="resenas-cabeza">
+        <div>
+          <h2>Lo que dicen en Google</h2>
+          <p class="nota-google"><strong>5,0</strong><span class="estrellas" aria-hidden="true">★★★★★</span><span>de 5 en Google</span></p>
+        </div>
+        <div class="resenas-botones">
+          <a class="btn btn--borde" href="https://www.google.com/maps/search/?api=1&amp;query=Alma%20Lavanderias&amp;query_place_id=ChIJaU8uosmBn5UReKgErWhhbAU" target="_blank" rel="noopener">Ver todas las reseñas</a>
+          <a class="btn btn--borde" href="https://search.google.com/local/writereview?placeid=ChIJaU8uosmBn5UReKgErWhhbAU" target="_blank" rel="noopener">Dejar una reseña</a>
+        </div>
+      </div>
+
+      <div class="resenas">
+        <figure class="resena">
+          <span class="estrellas" aria-label="5 estrellas">★★★★★</span>
+          <blockquote><p>¡Excelente servicio! Hice un lavado y una limpieza de zapatillas. Las zapas, como nuevas. Las dos cosas, listas en el día. La atención también genial, muy amables. ¡Recomiendo!</p></blockquote>
+          <figcaption><b>Walter Freiberg</b><span>Reseña en Google</span></figcaption>
+        </figure>
+
+        <figure class="resena">
+          <span class="estrellas" aria-label="5 estrellas">★★★★★</span>
+          <blockquote lang="en"><p>Really great and friendly service. My full load of clothes were done in just a few hours—clean, folded, smelling great. They WhatsApp you to let you know when it’s ready for pickup which I found super helpful.</p></blockquote>
+          <p class="traduccion"><span>En español</span>Un servicio muy bueno y amable. Toda mi ropa estuvo pronta en pocas horas: limpia, doblada y con un olor riquísimo. Te avisan por WhatsApp cuando está lista para retirar, algo que me resultó muy útil.</p>
+          <figcaption><b>Greg Wén</b><span>Reseña en Google</span></figcaption>
+        </figure>
+
+        <figure class="resena">
+          <span class="estrellas" aria-label="5 estrellas">★★★★★</span>
+          <blockquote lang="en"><p>Unlike another laundry we used nearby this one was much better. The clothes came out clean, the service is fast and the shop is very responsive on WhatsApp. Highly recommend</p></blockquote>
+          <p class="traduccion"><span>En español</span>Comparada con otra lavandería de la zona que usamos, esta fue mucho mejor. La ropa salió limpia, el servicio es rápido y responden muy bien por WhatsApp. La recomiendo totalmente.</p>
+          <figcaption><b>James W</b><span>Reseña en Google</span></figcaption>
+        </figure>
+
+        <figure class="resena">
+          <span class="estrellas" aria-label="5 estrellas">★★★★★</span>
+          <blockquote><p>Excelente atención, de un día para el otro me tenían la prenda, una tela muy muy grande, no solo la dejaron como nueva sino que el planchado fue excelente, muy recomendable</p></blockquote>
+          <figcaption><b>Marcos Ferreira</b><span>Reseña en Google</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion empresas" id="empresas">
+    <div class="contenedor">
+      <div>
+        <h2>Para hoteles, Airbnb, salones y restaurantes</h2>
+        <p class="intro">Trabajamos con negocios que necesitan ropa limpia todos los días, con precios preferenciales.</p>
+        <ul class="servicios-empresa">
+          <li><h3>Express en 4 horas</h3><p>Para cuando te falta ropa de cama o manteles y no podés esperar.</p></li>
+          <li><h3>Retiro y entrega en tu negocio</h3><p>Pasamos a buscar y te devolvemos todo en la puerta, con un costo adicional.</p></li>
+          <li><h3>Planchado</h3><p>Manteles, servilletas, sábanas y uniformes.</p></li>
+          <li><h3>Perfumado a elección</h3><p>Con el aroma que prefieras, o neutro si tu negocio lo necesita.</p></li>
+        </ul>
+        <a class="btn btn--wa" href="https://wa.me/59896897087?text=Hola%2C%20quiero%20consultar%20por%20el%20servicio%20para%20empresas." target="_blank" rel="noopener">
+          <svg aria-hidden="true"><use href="#i-wa"/></svg>Pedir una propuesta
+        </a>
+      </div>
+      <div class="clientes">
+        <img src="img/fotos/foto-23.jpg" alt="Pila de ropa doblada y lista para entregar" width="1600" height="1067" loading="lazy">
+        <div class="cliente">
+          <h3>Hoteles y Airbnb</h3>
+          <p>Retiros y envíos diarios, atención express y un servicio armado a tu medida.</p>
+        </div>
+        <div class="cliente">
+          <h3>Salones de belleza y peluquerías</h3>
+          <p>Uniformes, manteles y servilletas, con envíos cuando los necesites y olor neutro si lo pedís.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" id="local">
+    <div class="contenedor">
+      <h2>Nuestro local</h2>
+      <p class="intro">Tenemos lavarropas y secarropas de gran tamaño, así que también lavamos acolchados y ropa de cama grande.</p>
+      <div class="galeria" id="galeria"></div>
+      <button class="btn btn--borde ver-mas" id="ver-mas" type="button" aria-expanded="false" aria-controls="galeria">Ver todas las fotos</button>
+    </div>
+  </section>
+
+  <section class="seccion seccion--espuma" id="preguntas">
+    <div class="contenedor">
+      <h2>Preguntas frecuentes</h2>
+      <div class="preguntas-lista">
+        <details>
+          <summary>¿Qué medios de pago aceptan?</summary>
+          <p>Débito, crédito, Mercado Pago, transferencia y efectivo. Si usás otro medio, preguntanos.</p>
+        </details>
+        <details>
+          <summary>¿Qué garantía tengo al dejar mi ropa?</summary>
+          <p>Te damos un comprobante en el momento en que nos entregás las prendas, como constancia de lo que recibimos.</p>
+        </details>
+        <details>
+          <summary>¿Cuántas prendas entran en un canasto?</summary>
+          <p>Unas 10 a 12 prendas, según el tamaño y el grosor. Incluye lavado, secado y perfumado.</p>
+        </details>
+        <details>
+          <summary>¿Tienen servicio urgente?</summary>
+          <p>Todo está pronto en 24 horas. Si te urge antes, escribinos y coordinamos un envío express.</p>
+        </details>
+        <details>
+          <summary>¿Qué es el envío express?</summary>
+          <p>Coordinamos el retiro y la entrega de tu ropa a través de PedidosYa.</p>
+        </details>
+        <details>
+          <summary>¿Hacen envíos a todo Montevideo?</summary>
+          <p>A gran parte, pero no todas las zonas tienen cobertura de PedidosYa. Consultanos antes para confirmar tu barrio.</p>
+        </details>
+        <details>
+          <summary>¿Lavan acolchados?</summary>
+          <p>Sí. Tenemos lavarropas y secarropas de gran tamaño, por eso podemos lavar acolchados de guata y de plumas.</p>
+        </details>
+        <details>
+          <summary>¿Qué productos usan?</summary>
+          <p>Jabón Nevex para la ropa de color y Nevex con bicarbonato para la blanca. De suavizante usamos Comfort.</p>
+        </details>
+        <details>
+          <summary>¿Puedo pedir un cuidado especial para alguna prenda?</summary>
+          <p>Sí. Al dejar la ropa, o cuando la pasamos a buscar, contanos lo que necesitás, por ejemplo si una prenda destiñe.</p>
+        </details>
+        <details>
+          <summary>¿Sacan manchas?</summary>
+          <p>Tratamos cada prenda con cuidado y aplicamos métodos para quitar manchas, pero no somos tintorería. En manchas difíciles no siempre podemos garantizar el resultado, y en esos casos te recomendamos un servicio especializado.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion contacto" id="contacto">
+    <div class="contenedor">
+      <div>
+        <h2>Vení o escribinos</h2>
+        <div class="datos">
+          <div class="dato">
+            <h3>Dirección</h3>
+            <p>Luis Franzini 816, esquina 21 de Setiembre, Montevideo</p>
+          </div>
+          <div class="dato">
+            <h3>Horario</h3>
+            <p>Lunes a viernes de 7 a 19:30<br>Sábados de 7 a 19</p>
+          </div>
+          <div class="dato">
+            <h3>WhatsApp y teléfono</h3>
+            <a href="https://wa.me/59896897087" target="_blank" rel="noopener">096 897 087</a>
+          </div>
+          <div class="dato">
+            <h3>Correo</h3>
+            <a href="mailto:info@almalavanderias.com.uy">info@almalavanderias.com.uy</a>
+          </div>
+          <div class="dato">
+            <h3>Redes</h3>
+            <p class="redes">
+              <a href="https://www.instagram.com/alma_lavanderias" target="_blank" rel="noopener">Instagram</a>
+              <a href="https://www.facebook.com/profile.php?id=61560586710197" target="_blank" rel="noopener">Facebook</a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="mapa">
+        <iframe title="Mapa de Alma Lavanderías en Luis Franzini 816" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=Luis+Franzini+816,+Montevideo,+Uruguay&output=embed"></iframe>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="pie">
+  <div class="contenedor">
+    <div class="pie__marca">
+      <img src="img/alma-blanco.png" alt="Alma Lavanderías" width="600" height="127">
+      <p>Luis Franzini 816 esq. 21 de Setiembre, Montevideo</p>
+    </div>
+    <p><a href="https://wa.me/59896897087" target="_blank" rel="noopener">096 897 087</a></p>
+  </div>
+</footer>
+
+<a class="wa-flotante" href="https://wa.me/59896897087?text=Hola%2C%20quiero%20consultar%20por%20un%20lavado." target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
+  <svg aria-hidden="true"><use href="#i-wa"/></svg>
+</a>
+
+<dialog class="visor" id="visor">
+  <button type="button" id="cerrar">Cerrar</button>
+  <img id="visor-img" alt="">
+</dialog>
+
+<script>
+  // Fotos del local: miniaturas en img/fotos/chicas, tamaño grande en img/fotos
+  const BASE = "img/fotos/";
+  const FOTOS = [
+    "foto-14.jpg",
+    "foto-26.jpg",
+    "foto-10.jpg",
+    "foto-22.jpg",
+    "foto-28.jpg",
+    "foto-40.jpg",
+    "foto-05.jpg",
+    "foto-12.jpg",
+    "foto-31.jpg",
+    "foto-37.jpg",
+    "foto-34.jpg",
+    "foto-16.jpg",
+    "foto-11.jpg",
+    "foto-24.jpg",
+    "foto-30.jpg",
+    "foto-18.jpg",
+    "foto-13.jpg",
+    "foto-21.jpg",
+    "foto-25.jpg",
+    "foto-27.jpg",
+    "foto-32.jpg",
+    "foto-35.jpg",
+    "foto-06.jpg",
+    "foto-04.jpg",
+    "foto-19.jpg"
+  ];
+  const VISIBLES = 10;
+
+  const galeria = document.getElementById("galeria");
+  const visor = document.getElementById("visor");
+  const visorImg = document.getElementById("visor-img");
+
+  FOTOS.forEach((f, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.setAttribute("aria-label", "Ampliar foto " + (i + 1) + " del local");
+    if (i >= VISIBLES) b.classList.add("oculta");
+    const img = document.createElement("img");
+    img.src = BASE + "chicas/" + f;
+    img.alt = "Foto " + (i + 1) + " del local de Alma Lavanderías";
+    img.loading = "lazy";
+    b.appendChild(img);
+    b.addEventListener("click", () => {
+      visorImg.src = BASE + f;
+      visorImg.alt = img.alt;
+      if (visor.showModal) visor.showModal(); else window.open(BASE + f, "_blank");
+    });
+    galeria.appendChild(b);
+  });
+
+  const verMas = document.getElementById("ver-mas");
+  verMas.addEventListener("click", () => {
+    const abierta = galeria.classList.toggle("abierta");
+    verMas.setAttribute("aria-expanded", abierta);
+    verMas.textContent = abierta ? "Ver menos fotos" : "Ver todas las fotos";
+  });
+
+  document.getElementById("cerrar").addEventListener("click", () => visor.close());
+  visor.addEventListener("click", e => { if (e.target === visor) visor.close(); });
+</script>
+</body>
+</html>
