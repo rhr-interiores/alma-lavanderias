@@ -138,9 +138,40 @@
   .menu a { color: var(--tinta); text-decoration: none; font-weight: 500; font-size: 16px; }
   .menu a:hover { color: var(--celeste-texto); }
   .cabecera .btn { padding: 11px 18px; font-size: 15px; }
+  .menu-boton {
+    display: none;
+    width: 44px; height: 44px; margin-right: -8px;
+    border: 0; background: transparent; cursor: pointer;
+    flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+    border-radius: 10px;
+  }
+  .menu-boton span {
+    display: block; width: 24px; height: 2.5px; border-radius: 2px;
+    background: var(--grafito);
+    transition: transform .2s, opacity .2s;
+  }
+  .menu-boton[aria-expanded="true"] span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+  .menu-boton[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .menu-boton[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+  @media (prefers-reduced-motion: reduce) { .menu-boton span { transition: none; } }
   @media (max-width: 860px) {
-    .menu { display: none; }
+    html { scroll-padding-top: 76px; }
+    .cabecera .contenedor { height: 64px; position: relative; }
+    .logo img { height: 36px; }
     .cabecera .btn { display: none; }
+    .menu-boton { display: flex; }
+    .menu {
+      display: none;
+      position: absolute; top: 100%; left: 0; right: 0;
+      flex-direction: column; gap: 0;
+      background: var(--algodon);
+      border-bottom: 1px solid var(--linea);
+      box-shadow: 0 18px 30px -18px rgba(20, 40, 60, .35);
+      padding: 6px var(--gutter) 14px;
+    }
+    .menu.abierto { display: flex; }
+    .menu a { font-size: 18px; padding: 14px 0; border-bottom: 1px solid var(--espuma); }
+    .menu a:last-child { border-bottom: 0; }
   }
 
   /* Portada: banner con foto de la lavandería */
@@ -480,13 +511,16 @@
     <a class="logo" href="#inicio" aria-label="Alma Lavanderías, inicio">
       <img src="img/logo.png" alt="Alma Lavanderías" width="900" height="291">
     </a>
-    <nav class="menu" aria-label="Secciones">
+    <nav class="menu" id="menu" aria-label="Secciones">
       <a href="#precios">Precios</a>
       <a href="#resenas">Reseñas</a>
       <a href="#empresas">Empresas</a>
       <a href="#preguntas">Preguntas</a>
       <a href="#contacto">Contacto</a>
     </nav>
+    <button class="menu-boton" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
+      <span></span><span></span><span></span>
+    </button>
     <a class="btn btn--wa" href="https://wa.me/59896897087?text=Hola%2C%20quiero%20consultar%20por%20un%20lavado." target="_blank" rel="noopener">
       <svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp
     </a>
@@ -882,6 +916,22 @@
     verMas.setAttribute("aria-expanded", abierta);
     verMas.textContent = abierta ? "Ver menos fotos" : "Ver todas las fotos";
   });
+
+  const menu = document.getElementById("menu");
+  const menuBoton = document.querySelector(".menu-boton");
+  const cerrarMenu = () => {
+    menu.classList.remove("abierto");
+    menuBoton.setAttribute("aria-expanded", "false");
+    menuBoton.setAttribute("aria-label", "Abrir menú");
+  };
+  menuBoton.addEventListener("click", () => {
+    const abierto = menu.classList.toggle("abierto");
+    menuBoton.setAttribute("aria-expanded", abierto);
+    menuBoton.setAttribute("aria-label", abierto ? "Cerrar menú" : "Abrir menú");
+  });
+  menu.querySelectorAll("a").forEach(a => a.addEventListener("click", cerrarMenu));
+  document.addEventListener("keydown", e => { if (e.key === "Escape") cerrarMenu(); });
+  document.addEventListener("click", e => { if (!e.target.closest(".cabecera")) cerrarMenu(); });
 
   const lista = document.getElementById("resenas-lista");
   const paso = () => (lista.firstElementChild ? lista.firstElementChild.getBoundingClientRect().width + 20 : 300);
