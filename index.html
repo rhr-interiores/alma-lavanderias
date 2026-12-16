@@ -143,37 +143,43 @@
     .cabecera .btn { display: none; }
   }
 
-  /* Portada */
-  .portada { padding: clamp(40px, 6vw, 80px) 0 clamp(64px, 8vw, 104px); }
-  .portada .contenedor {
-    display: grid;
-    grid-template-columns: 1.05fr 1fr;
-    gap: clamp(32px, 5vw, 72px);
-    align-items: center;
+  /* Portada: banner con foto de la lavandería */
+  .portada { position: relative; }
+  .portada__banner {
+    position: relative; overflow: hidden;
+    min-height: clamp(540px, 80vh, 700px);
+    display: flex; align-items: center;
+    background: var(--grafito-hondo); color: #fff;
   }
-  .portada h1 {
-    font-size: clamp(40px, 6.2vw, 74px);
-    font-weight: 800;
+  .portada__banner > img {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: 70% 40%;
   }
-  .portada .bajada { margin-top: 22px; font-size: 19px; color: var(--gris); max-width: 520px; }
+  .portada__banner::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(90deg, rgba(28, 30, 32, .88) 0%, rgba(28, 30, 32, .66) 42%, rgba(28, 30, 32, 0) 72%);
+  }
+  .portada__texto { position: relative; z-index: 1; width: 100%; padding-top: 64px; padding-bottom: 120px; }
+  .portada__copia { max-width: 580px; }
+  .portada h1 { font-size: clamp(40px, 6vw, 72px); font-weight: 800; color: #fff; }
+  .portada .bajada { margin-top: 22px; font-size: 19px; color: rgba(255, 255, 255, .9); max-width: 520px; }
   .acciones { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
-  .horario-corto { margin-top: 26px; font-size: 15px; color: var(--gris); display: flex; gap: 10px; align-items: center; }
-  .horario-corto svg { width: 18px; height: 18px; color: var(--celeste-texto); flex: none; }
+  .btn--claro { border-color: #fff; color: #fff; background: transparent; }
+  .btn--claro:hover { background: #fff; color: var(--grafito); }
+  .horario-corto { margin-top: 26px; font-size: 15px; color: rgba(255, 255, 255, .88); display: flex; gap: 10px; align-items: center; }
+  .horario-corto svg { width: 18px; height: 18px; color: var(--celeste); flex: none; }
 
-  .foto-portada { position: relative; }
-  .foto-portada > img {
-    width: 100%;
-    aspect-ratio: 4 / 5;
-    object-fit: cover;
-    object-position: 50% 35%;
-    border-radius: 28px;
-    background: var(--espuma);
+  .portada__pie {
+    position: relative; z-index: 2;
+    margin-top: -104px;
+    padding-bottom: clamp(40px, 6vw, 72px);
+    display: flex; justify-content: flex-end; align-items: flex-start; gap: 28px;
   }
 
   /* El comprobante: lo memorable de la página */
   .ticket {
-    position: absolute;
-    left: -34px; bottom: 34px;
+    flex: none;
     width: 250px;
     border-radius: 14px;
     filter: drop-shadow(0 16px 22px rgba(20, 60, 80, .28));
@@ -206,18 +212,9 @@
                   radial-gradient(circle at 100% 0, transparent 10px, #000 10.5px) right / 51% 100% no-repeat;
   }
 
-  @media (max-width: 860px) {
-    .portada .contenedor { grid-template-columns: 1fr; }
-    .foto-portada { margin: 0 6px 0 14px; }
-    .foto-portada > img { aspect-ratio: 4 / 4.4; object-position: 50% 55%; }
-    .ticket { left: -14px; bottom: -40px; width: 220px; }
-    .ticket__precio { font-size: 46px; }
-    .portada { padding-bottom: 96px; }
-  }
-
   /* Oferta de los miércoles */
   .oferta {
-    position: absolute; top: -22px; right: -18px; z-index: 2;
+    flex: none; margin-top: 34px;
     width: 132px; height: 132px; border-radius: 50%;
     background: var(--grafito-hondo); color: #fff;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -235,9 +232,20 @@
     max-width: 680px;
   }
   .aviso-oferta strong { font: 800 22px/1.2 var(--display); color: var(--celeste); }
+
   @media (max-width: 860px) {
-    .oferta { width: 106px; height: 106px; top: -18px; right: -8px; }
-    .oferta strong { font-size: 36px; }
+    .portada__banner { min-height: 0; align-items: flex-end; }
+    .portada__banner > img { height: 400px; object-position: 74% 30%; }
+    .portada__banner::after {
+      background: linear-gradient(180deg, rgba(28, 30, 32, 0) 0px, rgba(28, 30, 32, .25) 200px, rgba(28, 30, 32, .96) 360px, #1C1E20 420px);
+    }
+    .portada__texto { padding-top: 300px; padding-bottom: 92px; }
+    .portada .bajada { font-size: 17px; }
+    .portada__pie { margin-top: -60px; justify-content: space-between; gap: 12px; }
+    .ticket { width: 214px; }
+    .ticket__precio { font-size: 44px; }
+    .oferta { width: 104px; height: 104px; margin-top: 18px; margin-right: 4px; }
+    .oferta strong { font-size: 34px; }
     .oferta span { font-size: 12px; }
   }
 
@@ -321,8 +329,27 @@
   .resenas-botones { display: flex; flex-wrap: wrap; gap: 12px; }
   .resenas {
     margin-top: 44px;
-    display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;
+    display: flex; gap: 20px;
+    overflow-x: auto; overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 14px;
+    scrollbar-width: thin; scrollbar-color: var(--linea) transparent;
   }
+  .resenas > * { flex: 0 0 min(380px, 84%); scroll-snap-align: start; }
+  .resena--invitacion {
+    background: var(--grafito-hondo); color: #E6E8EA; border-top-color: var(--celeste);
+    justify-content: center;
+  }
+  .resena--invitacion h3 { color: #fff; }
+  .resena--invitacion p { color: #BFC4C9; }
+  .resena--invitacion .btn { align-self: flex-start; }
+  .resenas-flechas { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
+  .resenas-flechas button {
+    width: 48px; height: 48px; border-radius: 50%;
+    border: 2px solid var(--celeste-texto); background: #fff; color: var(--celeste-texto);
+    font: 700 20px/1 var(--texto); cursor: pointer;
+  }
+  .resenas-flechas button:hover { background: var(--celeste-texto); color: #fff; }
   .resena {
     margin: 0;
     background: #fff;
@@ -340,7 +367,7 @@
   .resena figcaption { margin-top: auto; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 15px; }
   .resena figcaption b { font-weight: 700; color: var(--grafito); }
   .resena figcaption span { color: var(--gris); }
-  @media (max-width: 760px) { .resenas { grid-template-columns: 1fr; } }
+  @media (max-width: 760px) { .resenas-flechas { display: none; } }
 
   /* Empresas */
   .empresas { background: var(--grafito-hondo); color: #E6E8EA; }
@@ -469,34 +496,36 @@
 <main id="inicio">
 
   <section class="portada">
-    <div class="contenedor">
-      <div>
-        <h1>Tu ropa lavada, seca y perfumada en 24 horas.</h1>
-        <p class="bajada">Somos una lavandería familiar en Luis Franzini 816, Montevideo. Traé tu ropa al local o coordinamos el retiro a domicilio.</p>
-        <div class="acciones">
-          <a class="btn btn--wa" href="https://wa.me/59896897087?text=Hola%2C%20quiero%20consultar%20por%20un%20lavado." target="_blank" rel="noopener">
-            <svg aria-hidden="true"><use href="#i-wa"/></svg>Escribinos por WhatsApp
-          </a>
-          <a class="btn btn--borde" href="#precios">Ver precios</a>
-        </div>
-        <p class="horario-corto">
-          <svg aria-hidden="true"><use href="#i-reloj"/></svg>
-          Lunes a viernes de 7 a 19:30 y sábados de 7 a 19.
-        </p>
-      </div>
-
-      <div class="foto-portada">
-        <p class="oferta" aria-label="Los miércoles, 3x2 en lavados"><span>Miércoles</span><strong>3x2</strong><span>en lavados</span></p>
-        <img src="img/fotos/foto-43.jpg" alt="Fachada de Alma Lavanderías en Luis Franzini 816" width="1067" height="1600" fetchpriority="high">
-        <div class="ticket" aria-label="Precio del canasto de ropa: 270 pesos">
-          <div class="ticket__cuerpo">
-            <p class="ticket__marca">Alma Lavanderías</p>
-            <p class="ticket__item">Canasto de ropa<small>Lavado + secado</small></p>
-            <p class="ticket__precio">$270</p>
+    <div class="portada__banner">
+      <img src="img/fotos/foto-14.jpg" alt="" width="1600" height="1067" fetchpriority="high">
+      <div class="contenedor portada__texto">
+        <div class="portada__copia">
+          <h1>Tu ropa lavada, seca y perfumada en 24 horas.</h1>
+          <p class="bajada">Somos una lavandería familiar en Luis Franzini 816, Montevideo. Traé tu ropa al local o coordinamos el retiro a domicilio.</p>
+          <div class="acciones">
+            <a class="btn btn--wa" href="https://wa.me/59896897087?text=Hola%2C%20quiero%20consultar%20por%20un%20lavado." target="_blank" rel="noopener">
+              <svg aria-hidden="true"><use href="#i-wa"/></svg>Escribinos por WhatsApp
+            </a>
+            <a class="btn btn--claro" href="#precios">Ver precios</a>
           </div>
-          <p class="ticket__pie">Unas 10 a 12 prendas. Pronto en 24 horas.</p>
+          <p class="horario-corto">
+            <svg aria-hidden="true"><use href="#i-reloj"/></svg>
+            Lunes a viernes de 7 a 19:30 y sábados de 7 a 19.
+          </p>
         </div>
       </div>
+    </div>
+
+    <div class="contenedor portada__pie">
+      <div class="ticket" aria-label="Precio del canasto de ropa: 270 pesos">
+        <div class="ticket__cuerpo">
+          <p class="ticket__marca">Alma Lavanderías</p>
+          <p class="ticket__item">Canasto de ropa<small>Lavado + secado</small></p>
+          <p class="ticket__precio">$270</p>
+        </div>
+        <p class="ticket__pie">Unas 10 a 12 prendas. Pronto en 24 horas.</p>
+      </div>
+      <p class="oferta" aria-label="Los miércoles, 3x2 en lavados"><span>Miércoles</span><strong>3x2</strong><span>en lavados</span></p>
     </div>
   </section>
 
@@ -609,7 +638,7 @@
         </div>
       </div>
 
-      <div class="resenas">
+      <div class="resenas" id="resenas-lista" tabindex="0" aria-label="Reseñas de clientes">
         <figure class="resena">
           <span class="estrellas" aria-label="5 estrellas">★★★★★</span>
           <blockquote><p>¡Excelente servicio! Hice un lavado y una limpieza de zapatillas. Las zapas, como nuevas. Las dos cosas, listas en el día. La atención también genial, muy amables. ¡Recomiendo!</p></blockquote>
@@ -635,6 +664,16 @@
           <blockquote><p>Excelente atención, de un día para el otro me tenían la prenda, una tela muy muy grande, no solo la dejaron como nueva sino que el planchado fue excelente, muy recomendable</p></blockquote>
           <figcaption><b>Marcos Ferreira</b><span>Reseña en Google</span></figcaption>
         </figure>
+
+        <div class="resena resena--invitacion">
+          <h3>¿Ya nos visitaste?</h3>
+          <p>Contanos cómo te fue. Tu reseña ayuda a que más gente nos conozca.</p>
+          <a class="btn btn--wa" href="https://search.google.com/local/writereview?placeid=ChIJaU8uosmBn5UReKgErWhhbAU" target="_blank" rel="noopener">Dejar una reseña en Google</a>
+        </div>
+      </div>
+      <div class="resenas-flechas">
+        <button type="button" id="resena-ant" aria-label="Reseña anterior">←</button>
+        <button type="button" id="resena-sig" aria-label="Reseña siguiente">→</button>
       </div>
     </div>
   </section>
@@ -787,7 +826,7 @@
   // Fotos del local: miniaturas en img/fotos/chicas, tamaño grande en img/fotos
   const BASE = "img/fotos/";
   const FOTOS = [
-    "foto-14.jpg",
+    "foto-43.jpg",
     "foto-26.jpg",
     "foto-10.jpg",
     "foto-22.jpg",
@@ -843,6 +882,11 @@
     verMas.setAttribute("aria-expanded", abierta);
     verMas.textContent = abierta ? "Ver menos fotos" : "Ver todas las fotos";
   });
+
+  const lista = document.getElementById("resenas-lista");
+  const paso = () => (lista.firstElementChild ? lista.firstElementChild.getBoundingClientRect().width + 20 : 300);
+  document.getElementById("resena-ant").addEventListener("click", () => lista.scrollBy({ left: -paso(), behavior: "smooth" }));
+  document.getElementById("resena-sig").addEventListener("click", () => lista.scrollBy({ left: paso(), behavior: "smooth" }));
 
   document.getElementById("cerrar").addEventListener("click", () => visor.close());
   visor.addEventListener("click", e => { if (e.target === visor) visor.close(); });
