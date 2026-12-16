@@ -215,6 +215,32 @@
     .portada { padding-bottom: 96px; }
   }
 
+  /* Oferta de los miércoles */
+  .oferta {
+    position: absolute; top: -22px; right: -18px; z-index: 2;
+    width: 132px; height: 132px; border-radius: 50%;
+    background: var(--grafito-hondo); color: #fff;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; line-height: 1.1;
+    transform: rotate(8deg);
+    box-shadow: 0 0 0 5px var(--celeste);
+  }
+  .oferta span { font-size: 14px; font-weight: 600; }
+  .oferta strong { font: 800 44px/1 var(--display); color: var(--celeste); margin: 2px 0; }
+  .aviso-oferta {
+    margin-top: 28px; padding: 16px 20px;
+    background: var(--grafito-hondo); color: #fff;
+    border-radius: 14px; border-left: 6px solid var(--celeste);
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px;
+    max-width: 680px;
+  }
+  .aviso-oferta strong { font: 800 22px/1.2 var(--display); color: var(--celeste); }
+  @media (max-width: 860px) {
+    .oferta { width: 106px; height: 106px; top: -18px; right: -8px; }
+    .oferta strong { font-size: 36px; }
+    .oferta span { font-size: 12px; }
+  }
+
   /* Cómo funciona: es una secuencia real, por eso lleva números */
   .pasos {
     list-style: none; margin: 48px 0 0; padding: 0;
@@ -460,6 +486,7 @@
       </div>
 
       <div class="foto-portada">
+        <p class="oferta" aria-label="Los miércoles, 3x2 en lavados"><span>Miércoles</span><strong>3x2</strong><span>en lavados</span></p>
         <img src="img/fotos/foto-43.jpg" alt="Fachada de Alma Lavanderías en Luis Franzini 816" width="1067" height="1600" fetchpriority="high">
         <div class="ticket" aria-label="Precio del canasto de ropa: 270 pesos">
           <div class="ticket__cuerpo">
@@ -498,6 +525,7 @@
     <div class="contenedor">
       <h2>Precios</h2>
       <p class="intro">Todos los servicios están prontos en 24 horas. Si necesitás algo que no está en la lista, consultanos.</p>
+      <p class="aviso-oferta"><strong>Miércoles 3x2 en lavados</strong><span>Traé 3 lavados y pagás 2.</span></p>
 
       <div class="precios-grilla">
 
