@@ -18,7 +18,7 @@
   --tinta: #262728;
   --gris: #5C6166;
   --linea: #D2E5ED;
-  --wa: #2BBBE0;            /* botones de WhatsApp en el celeste del logo */
+  --wa: #0B7FA3;            /* celeste oscuro de los botones: la letra blanca se lee bien */
   --wa-texto: #FFFFFF;
 
   --display: "Saira", "Segoe UI", system-ui, sans-serif;
@@ -78,7 +78,7 @@ p { margin: 0; }
 }
 .btn svg { width: 20px; height: 20px; flex: none; }
 .btn--wa { background: var(--wa); color: var(--wa-texto); font-weight: 700; }
-.btn--wa:hover { background: #1FA8CC; }
+.btn--wa:hover { background: #096A89; }
 .btn--borde { border-color: var(--celeste-texto); color: var(--celeste-texto); background: transparent; }
 .btn--borde:hover { background: var(--celeste-texto); color: #fff; }
 
