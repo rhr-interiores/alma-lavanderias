@@ -1,3 +1,13 @@
+/* Letras alojadas en el sitio (licencia SIL Open Font) */
+@font-face {
+  font-family: "Saira"; font-weight: 500 800; font-display: swap;
+  src: url("fonts/saira.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Figtree"; font-weight: 400 700; font-display: swap;
+  src: url("fonts/figtree.woff2") format("woff2");
+}
+
 :root {
   --celeste: #2BBBE0;        /* celeste del logo */
   --celeste-texto: #0A6F94;  /* celeste oscuro para textos y bordes legibles */
@@ -320,7 +330,7 @@ p { margin: 0; }
   .resenas { cursor: grab; user-select: none; -webkit-user-select: none; }
   .resenas a { cursor: pointer; }
 }
-.resena--invitacion {
+.resena.resena--invitacion {
   background: var(--grafito-hondo); color: #E6E8EA; border-top-color: var(--celeste);
   justify-content: center;
 }
@@ -466,3 +476,8 @@ dialog.visor button {
   .portada--interna .portada__banner { min-height: 0; }
   .portada--interna .portada__texto { padding-bottom: 40px; }
 }
+
+/* Página no encontrada */
+.no-encontrada { min-height: 60vh; }
+.no-encontrada h1 { font-size: clamp(36px, 5vw, 60px); }
+.no-encontrada .acciones .btn--borde { background: transparent; }

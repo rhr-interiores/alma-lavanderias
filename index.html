@@ -9,28 +9,38 @@
 <link rel="canonical" href="https://www.almalavanderias.com.uy/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Alma Lavanderías">
+<meta property="og:locale" content="es_UY">
 <meta property="og:title" content="Lavandería en Punta Carretas, lista en 24 horas | Alma Lavanderías">
 <meta property="og:description" content="Lavandería familiar en Luis Franzini 816, Punta Carretas, Montevideo. Tu ropa lavada, seca y perfumada en 24 horas.">
 <meta property="og:url" content="https://www.almalavanderias.com.uy/">
 <meta property="og:image" content="https://www.almalavanderias.com.uy/img/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Alma Lavanderías, lavandería en Punta Carretas">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#2BBBE0">
 <link rel="icon" href="img/icono.png?v=2">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Saira:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/saira.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "DryCleaningOrLaundry",
+  "@id": "https://www.almalavanderias.com.uy/#negocio",
   "name": "Alma Lavanderías",
   "url": "https://www.almalavanderias.com.uy/",
   "image": "https://www.almalavanderias.com.uy/img/compartir.jpg",
   "telephone": "+598 96 897 087",
   "email": "info@almalavanderias.com.uy",
+  "logo": "https://www.almalavanderias.com.uy/img/logo.png",
+  "description": "Lavandería familiar en Punta Carretas, Montevideo. Lavado, secado y planchado en 24 horas, con retiro y envío a domicilio.",
+  "hasMap": "https://www.google.com/maps/search/?api=1&query=Alma%20Lavanderias&query_place_id=ChIJaU8uosmBn5UReKgErWhhbAU",
+  "areaServed": { "@type": "City", "name": "Montevideo" },
+  "currenciesAccepted": "UYU",
+  "paymentAccepted": "Efectivo, débito, crédito, Mercado Pago, transferencia",
   "priceRange": "$",
   "address": {
     "@type": "PostalAddress",
@@ -49,7 +59,7 @@
 }
 </script>
 
-<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="estilo.css?v=2">
 </head>
 <body>
 
@@ -61,7 +71,7 @@
 <header class="cabecera">
   <div class="contenedor">
     <a class="logo" href="#inicio" aria-label="Alma Lavanderías, inicio">
-      <img src="img/logo.png?v=2" alt="Alma Lavanderías" width="900" height="291">
+      <img src="img/logo-cabecera.webp" alt="Alma Lavanderías" width="372" height="120">
     </a>
     <nav class="menu" id="menu" aria-label="Secciones">
       <a href="#precios">Precios</a>
@@ -83,7 +93,7 @@
 
   <section class="portada">
     <div class="portada__banner">
-      <img src="img/fotos/foto-14.jpg" alt="" width="1600" height="1067" fetchpriority="high">
+      <img src="img/fotos/foto-14-1280.webp" srcset="img/fotos/foto-14-640.webp 640w, img/fotos/foto-14-960.webp 960w, img/fotos/foto-14-1280.webp 1280w, img/fotos/foto-14-1600.webp 1600w" sizes="(max-width: 860px) 540px, 100vw" alt="" width="1600" height="1067" fetchpriority="high">
       <div class="contenedor portada__texto">
         <div class="portada__copia">
           <h1>Tu ropa lavada, seca y perfumada en 24 horas.</h1>
@@ -281,7 +291,7 @@
         <p><a class="enlace-negocios" href="servicios-de-lavanderia">Ver el servicio para negocios en detalle</a></p>
       </div>
       <div class="clientes">
-        <img src="img/fotos/foto-23.jpg" alt="Pila de ropa doblada y lista para entregar" width="1600" height="1067" loading="lazy">
+        <img src="img/fotos/foto-23-1280.webp" srcset="img/fotos/foto-23-640.webp 640w, img/fotos/foto-23-960.webp 960w, img/fotos/foto-23-1280.webp 1280w, img/fotos/foto-23-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 560px" alt="Pila de ropa doblada y lista para entregar" width="1600" height="1067" loading="lazy">
         <div class="cliente">
           <h3>Hoteles y Airbnb</h3>
           <p>Retiros y envíos diarios, atención express y un servicio armado a tu medida.</p>
@@ -394,7 +404,7 @@
 <footer class="pie">
   <div class="contenedor">
     <div class="pie__marca">
-      <img src="img/alma-blanco.png" alt="Alma Lavanderías" width="600" height="127">
+      <img src="img/alma-blanco-pie.webp" alt="Alma Lavanderías" width="372" height="79" loading="lazy">
       <p>Luis Franzini 816 esq. 21 de Setiembre, Punta Carretas, Montevideo</p>
     </div>
     <p><a href="https://wa.me/59896897087" target="_blank" rel="noopener">096 897 087</a></p>
@@ -412,34 +422,35 @@
 </dialog>
 
 <script>
-  // Fotos del local: miniaturas en img/fotos/chicas, tamaño grande en img/fotos
+  // Fotos del local: archivo, ancho y alto de la miniatura, y descripción.
+  // Miniaturas en img/fotos/chicas, tamaño grande en img/fotos
   const BASE = "img/fotos/";
   const FOTOS = [
-    "foto-43.jpg",
-    "foto-26.jpg",
-    "foto-10.jpg",
-    "foto-22.jpg",
-    "foto-28.jpg",
-    "foto-40.jpg",
-    "foto-05.jpg",
-    "foto-12.jpg",
-    "foto-31.jpg",
-    "foto-37.jpg",
-    "foto-34.jpg",
-    "foto-16.jpg",
-    "foto-11.jpg",
-    "foto-24.jpg",
-    "foto-30.jpg",
-    "foto-18.jpg",
-    "foto-13.jpg",
-    "foto-21.jpg",
-    "foto-25.jpg",
-    "foto-27.jpg",
-    "foto-32.jpg",
-    "foto-35.jpg",
-    "foto-06.jpg",
-    "foto-04.jpg",
-    "foto-19.jpg"
+    ["foto-43.jpg", 427, 640, "Frente de Alma Lavanderías con el cartel en la puerta"],
+    ["foto-26.jpg", 427, 640, "Suavizante Comfort que usamos en los lavados"],
+    ["foto-10.jpg", 640, 427, "Cargando ropa blanca en el secarropas"],
+    ["foto-22.jpg", 427, 640, "Pila de toallas y ropa doblada"],
+    ["foto-28.jpg", 640, 427, "Preparando ropa junto a las máquinas"],
+    ["foto-40.jpg", 427, 640, "Canasto de ropa en la entrada del local"],
+    ["foto-05.jpg", 640, 427, "Canasto con ropa limpia frente a los secarropas"],
+    ["foto-12.jpg", 640, 427, "Productos para tratar la ropa antes del lavado"],
+    ["foto-31.jpg", 640, 427, "Championes limpios después del lavado"],
+    ["foto-37.jpg", 427, 640, "En la puerta de Alma Lavanderías"],
+    ["foto-34.jpg", 640, 427, "Frente vidriado de Alma Lavanderías"],
+    ["foto-16.jpg", 640, 427, "Programando un secarropas del local"],
+    ["foto-11.jpg", 640, 427, "Sacando ropa seca del secarropas"],
+    ["foto-24.jpg", 427, 640, "Ropa doblada y lista para entregar"],
+    ["foto-30.jpg", 640, 427, "Limpieza de championes a mano"],
+    ["foto-18.jpg", 640, 427, "Jabón y suavizante junto al secarropas"],
+    ["foto-13.jpg", 427, 640, "Torre de lavarropas y secarropas"],
+    ["foto-21.jpg", 640, 427, "Championes blancos limpios delante de las máquinas"],
+    ["foto-25.jpg", 640, 427, "Doblando una camisa a rayas"],
+    ["foto-27.jpg", 427, 640, "Midiendo el suavizante para un lavado"],
+    ["foto-32.jpg", 640, 427, "Atendiendo un pedido por teléfono en la puerta del local"],
+    ["foto-35.jpg", 427, 640, "Entrada de Alma Lavanderías en Luis Franzini"],
+    ["foto-06.jpg", 427, 640, "Canasto de ropa limpia"],
+    ["foto-04.jpg", 640, 427, "Preparando el comprobante de un pedido"],
+    ["foto-19.jpg", 640, 427, "Midiendo el jabón para un lavado"]
   ];
   const VISIBLES = 10;
 
@@ -447,15 +458,17 @@
   const visor = document.getElementById("visor");
   const visorImg = document.getElementById("visor-img");
 
-  FOTOS.forEach((f, i) => {
+  FOTOS.forEach(([f, ancho, alto, descripcion], i) => {
     const b = document.createElement("button");
     b.type = "button";
-    b.setAttribute("aria-label", "Ampliar foto " + (i + 1) + " del local");
+    b.setAttribute("aria-label", "Ampliar foto: " + descripcion);
     if (i >= VISIBLES) b.classList.add("oculta");
     const img = document.createElement("img");
-    img.src = BASE + "chicas/" + f;
-    img.alt = "Foto " + (i + 1) + " del local de Alma Lavanderías";
     img.loading = "lazy";
+    img.width = ancho;
+    img.height = alto;
+    img.alt = descripcion;
+    img.src = BASE + "chicas/" + f;
     b.appendChild(img);
     b.addEventListener("click", () => {
       visorImg.src = BASE + f;
